@@ -39,7 +39,6 @@ def main(run_id: str):
     spark = make_spark(app_name=f"delete_{run_id}")
     spark.sql(f"DROP TABLE IF EXISTS {DB}.ratings_raw")
     spark.sql(f"DROP TABLE IF EXISTS {DB}.ratings_clean")
-    spark.sql(f"DROP DATABASE IF EXISTS {DB} CASCADE")
     spark.stop()
 
 

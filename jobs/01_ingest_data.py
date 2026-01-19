@@ -113,19 +113,22 @@ def main(run_id: str):
             STORED AS PARQUET
             """
         )
-    spark.sql(
-        f"""
-        CREATE TABLE IF NOT EXISTS {DB}.pipeline_metrics (
-            stage STRING,
-            run_id STRING,
-            metric STRING,
-            value DOUBLE,
-            details STRING,
-            ts TIMESTAMP
+    try:
+        spark.table(f"{DB}.pipeline_metrics").limit(1).count()
+    except:
+        spark.sql(
+            f"""
+            CREATE TABLE IF NOT EXISTS {DB}.pipeline_metrics (
+                stage STRING,
+                run_id STRING,
+                metric STRING,
+                value DOUBLE,
+                details STRING,
+                ts TIMESTAMP
+            )
+            STORED AS PARQUET
+            """
         )
-        STORED AS PARQUET
-        """
-    )
     # Запись в Hive
     ratings.write.mode("append").insertInto(f"{DB}.ratings_raw")
 
