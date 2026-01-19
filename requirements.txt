@@ -1,0 +1,8 @@
+streamlit>=1.36
+pandas>=2.1
+watchdog>=4.0
+pyarrow>=14.0
+pyspark
+numpy
+# optional nice-to-have (если захочешь графики/таблички богаче)
+plotly>=5.22
