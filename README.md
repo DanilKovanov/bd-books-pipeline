@@ -32,8 +32,6 @@ CSV соответствует логике схемы:
 - `docker/` — инфраструктура Spark + Hive в Docker
 - `run_system.py` — запуск всей системы “одной кнопкой”
 
-P.S. Некоторые папки и файлы могут находиться в репозитории по причине тестирования и проверки результатов.
-
 ---
 
 ## Запуск проекта
@@ -69,9 +67,9 @@ docker build -t books-spark:3.5.1 .
 ```
 ### Генерация данных
 
-Скачиваем csv по этой ссылке https://www.kaggle.com/datasets/mohamedbakhet/amazon-books-reviews/data?select=Books_rating.csv
-Csv помещаем в data/original
-В отдельном терминале
+Скачиваем csv по этой ссылке https://www.kaggle.com/datasets/mohamedbakhet/amazon-books-reviews/data?select=Books_rating.csv.
+Csv помещаем в data/original.
+В отдельном терминале.
 
 ```bash
 python scripts/generate.csv
