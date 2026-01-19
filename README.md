@@ -58,7 +58,27 @@ P.S. Некоторые папки и файлы могут находиться
 python -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+```
 
-## Проект запускается одной командой:
+### Создание books-spark image
 
+Находясь в папке docker/spark
+
+```bash
+docker build -t books-spark:3.5.1 .
+```
+### Генерация данных
+
+Скачиваем csv по этой ссылке https://www.kaggle.com/datasets/mohamedbakhet/amazon-books-reviews/data?select=Books_rating.csv
+Csv помещаем в data/original
+В отдельном терминале
+
+```bash
+python scripts/generate.csv
+```
+
+### Проект запускается одной командой:
+
+```bash
 python run_system.py
+```
